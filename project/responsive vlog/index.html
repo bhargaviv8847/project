@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Advanced Blog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <h1><a href="#">MyBlog</a></h1>
+    <ul id="menu">
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      <li><a href="#" id="openModal">New Post</a></li>
+    </ul>
+    <input type="text" id="search" placeholder="Search..." />
+    <button id="menuBtn">&#9776;</button>
+  </nav>
+</header>
+<main id="main">
+  <section id="home"></section>
+  <section id="about" style="display:none;">
+    <h2>About</h2><p>This is a demo advanced blog project using HTML, CSS, and JS (w/ local storage).</p>
+  </section>
+  <section id="contact" style="display:none;">
+    <h2>Contact</h2><p>Email: blog@example.com</p>
+  </section>
+</main>
+
+<!-- New Post Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <h2>New Post</h2>
+    <form id="postForm">
+      <input type="text" id="postTitle" placeholder="Title" required>
+      <input type="text" id="postCategory" placeholder="Category" required>
+      <textarea id="postBody" placeholder="Content..." required></textarea>
+      <button type="submit">Add Post</button>
+    </form>
+  </div>
+</div>
+
+<!-- Post Details Modal -->
+<div id="postModal" class="modal">
+  <div class="modal-content">
+    <span id="closePostModal" class="close">&times;</span>
+    <h2 id="modalPostTitle"></h2>
+    <small id="modalPostMeta"></small>
+    <p id="modalPostBody"></p>
+    <div>
+      <h4>Comments</h4>
+      <ul id="commentsList"></ul>
+      <form id="commentForm">
+        <input type="text" id="commentInput" placeholder="Add a comment..." required>
+        <button type="submit">Comment</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 MyBlog</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
